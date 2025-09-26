@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="d-flex flex-wrap justify-content-center">
+        <div class="card border-primary m-2 rounded" style="max-width: 20rem;">
+            <div class="card-header">Weight: <i class="fa-solid fa-weight-scale"></i></div>
+            <div class="card-body">
+                <p class="card-text">{{ weight }}</p>
+            </div>
+        </div>
+        <div class="card border-primary m-2 rounded" style="max-width: 20rem;">
+            <div class="card-header">Height: <i class="fa-solid fa-weight-scale"></i></div>
+            <div class="card-body">
+                <p class="card-text">{{ height }}</p>
+            </div>
+        </div>
+        <div class="card border-primary m-2 rounded" style="max-width: 20rem;">
+            <div class="card-header">Calories: <i class="fa-solid fa-weight-hanging"></i></div>
+            <div class="card-body">
+                <p class="card-text">{{ calories }}</p>
+            </div>
+        </div>
+         <div class="card border-primary m-2 rounded" style="max-width: 20rem;">
+            <div class="card-header">Goal Calories: <i class="fa-solid fa-weight-hanging"></i></div>
+            <div class="card-body">
+                <p class="card-text">{{ goal_calories }}</p>
+            </div>
+        </div>
+        <div class="card border-primary m-2 rounded" style="max-width: 20rem;">
+            <div class="card-header">Goal Weight: <i class="fa-solid fa-weight-scale"></i></div>
+            <div class="card-body">
+                <p class="card-text">{{ goal_weight }}</p>
+            </div>
+        </div>
+        <div class="card border-primary m-2 rounded" style="max-width: 20rem;">
+            <div class="card-header">How much protein do you need: <i class="fa-solid fa-egg"></i></div>
+            <div class="card-body">
+                <p class="card-text">{{ protein }}</p>
+            </div>
+        </div>
+        <div class="card border-primary m-2 rounded" style="max-width: 20rem;">
+            <div class="card-header">How much fat do you need: <i class="fa-solid fa-burger"></i></div>
+            <div class="card-body">
+                <p class="card-text">{{ fat }}</p>
+            </div>
+        </div>
+        <div class="card border-primary m-2 rounded" style="max-width: 20rem;">
+            <div class="card-header">How much carbs do you need: <i class="fa-solid fa-wheat-awn-circle-exclamation"></i></div>
+            <div class="card-body">
+                <p class="card-text">{{ carbs }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+<span class="badge rounded-pill bg-primary">Progress </span>
+<br>
+<br>
+<div class="progress">
+  <div class="progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+</div>
+{% if weekly_plan %}
+    <div class="container mt-5">
+        <h2>Weekly Exercise Plan</h2>
+        {% for day, muscle_group in weekly_plan.items %}
+            <div class="card mb-3">
+                <div class="card-header">
+                    {{ day }}: {{ muscle_group }} Day
+                </div>
+                <div class="card-body">
+                    {% if exercises_by_day.day %}
+                        <ul>
+                            {% for exercise in exercises_by_day.day %}
+                                <li>
+                                    <strong>{{ exercise.name }}</strong>: {{ exercise.description }}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <a class="nav-link" href="{% url 'exercise_list' %}"> <button type="button" class="btn btn-link disabled">{{ muscle_group }} Exercices</button></a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="container mt-5">
+        <h2>You have not set up your weekly plan yet.</h2>
+        <a href="{% url 'update_weekly_plan' %}" class="btn btn-primary">Set Up Weekly Plan</a>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitAssist</title>
+    <link rel="stylesheet" href="static/style.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">FitAssist</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor01" aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarColor01">
+      <ul class="navbar-nav me-auto">
+         <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="checkAuthenticated(event, '{% url 'dashboard' %}')">Dashboard</a>
+                </li>
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'profile' %}">Profile</a>
+                    </li>
+          <li class="nav-item">
+                    <a class="nav-link" href="{% url 'exercise_list' %}">Exercices</a>
+                </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+                    </li>
+
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'SignUp' %}">Sign Up</a>
+                    </li>
+                {% endif %}
+      </ul>
+
+    </div>
+  </div>
+</nav>
+  <div id="alertMessage" class="alert alert-dismissible alert-danger" style="display: none;">
+        <button type="button" class="btn-close" onclick="closeAlert()"></button>
+        <strong>Oh snap!</strong> <a href="{% url 'login' %}" class="alert-link">You need to login to access this feature</a>.
+    </div>
+<div class="container">
+    {% block content %}
+    {% endblock %}
+  </div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        function checkAuthenticated(event, dashboardUrl) {
+            event.preventDefault();
+            {% if user.is_authenticated %}
+                window.location.href = dashboardUrl;
+            {% else %}
+                $('#alertMessage').show();
+            {% endif %}
+        }
+
+        function closeAlert() {
+            $('#alertMessage').hide();
+        }
+    </script>
+
+</body>
+</html>

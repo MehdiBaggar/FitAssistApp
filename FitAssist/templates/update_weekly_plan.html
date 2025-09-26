@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Update Weekly Plan</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="monday">Monday</label>
+            <select class="form-control" id="monday" name="monday">
+                {% for value, label in MUSCLE_GROUP_CHOICES %}
+                <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="tuesday">Tuesday</label>
+            <select class="form-control" id="tuesday" name="tuesday">
+                {% for value, label in MUSCLE_GROUP_CHOICES %}
+                <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="wednesday">Wednesday</label>
+            <select class="form-control" id="wednesday" name="wednesday">
+                {% for value, label in MUSCLE_GROUP_CHOICES %}
+                <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="thursday">Thursday</label>
+            <select class="form-control" id="thursday" name="thursday">
+                {% for value, label in MUSCLE_GROUP_CHOICES %}
+                <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="friday">Friday</label>
+            <select class="form-control" id="friday" name="friday">
+                {% for value, label in MUSCLE_GROUP_CHOICES %}
+                <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="saturday">Saturday</label>
+            <select class="form-control" id="saturday" name="saturday">
+                {% for value, label in MUSCLE_GROUP_CHOICES %}
+                <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="sunday">Sunday</label>
+            <select class="form-control" id="sunday" name="sunday">
+                {% for value, label in MUSCLE_GROUP_CHOICES %}
+                <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Update</button>
+    </form>
+</div>
+{% endblock %}

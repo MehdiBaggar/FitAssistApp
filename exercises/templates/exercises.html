@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercices</title>
+    <link rel="stylesheet" href="../static/style.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">FitAssist</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor01" aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarColor01">
+      <ul class="navbar-nav me-auto">
+         <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'dashboard' %}" onclick="checkAuthenticated(event, '{% url 'dashboard' %}')">Dashboard</a>
+                </li>
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'profile' %}">Profile</a>
+                    </li>
+          <li class="nav-item">
+                            <a class="nav-link" href="{% url 'exercise_list' %}">Exercices</a>
+                        </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+                    </li>
+
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'SignUp' %}">Sign Up</a>
+                    </li>
+                {% endif %}
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+
+
+
+ <div class="container">
+        <form id="filterForm">
+            <input type="checkbox" name="muscle" value="chest" id="chkChest">
+            <label for="chkChest">Chest</label>
+            <input type="checkbox" name="muscle" value="abs" id="chkAbs">
+            <label for="chkAbs">Abs</label>
+            <input type="checkbox" name="muscle" value="back" id="chkBack">
+            <label for="chkBack">Back</label>
+            <input type="checkbox" name="muscle" value="legs" id="chkLegs">
+            <label for="chkLegs">Legs</label>
+            <button type="submit">All exercices</button>
+        </form>
+
+        <div class="row">
+            {% for exercise in exercises %}
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="{{ exercise.photo.url }}" class="card-img-top" alt="{{ exercise.name }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ exercise.name }}</h5>
+                        <p class="card-text">{{ exercise.description }}</p>
+                        <a href="#" class="btn btn-primary">View Exercise</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No exercises found.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Your footer or additional content -->
+
+    <!-- Include jQuery for handling form submission -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#filterForm input[type="checkbox"]').change(function() {
+                $('#filterForm').submit();  // Submit form when checkbox is changed
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
